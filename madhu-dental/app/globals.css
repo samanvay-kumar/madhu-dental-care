@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), 'Inter', sans-serif;
+  
+  --color-background: #f9f9fb;
+  --color-surface: #f9f9fb;
+  --color-surface-bright: #f9f9fb;
+  --color-surface-dim: #d9dadc;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3f5;
+  --color-surface-container: #eeeef0;
+  --color-surface-container-high: #e8e8ea;
+  --color-surface-container-highest: #e2e2e4;
+  --color-surface-variant: #e2e2e4;
+  
+  --color-primary: #5d5f5f;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #e2e2e2;
+  --color-primary-fixed-dim: #c6c6c7;
+  --color-on-primary-fixed: #1a1c1c;
+  --color-on-primary-fixed-variant: #454747;
+  --color-primary-container: #ffffff;
+  --color-on-primary-container: #747676;
+  
+  --color-secondary: #5f5e60;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e2dfe1;
+  --color-on-secondary-container: #636264;
+  --color-secondary-fixed: #e4e2e4;
+  --color-secondary-fixed-dim: #c8c6c8;
+  --color-on-secondary-fixed: #1b1b1d;
+  --color-on-secondary-fixed-variant: #474649;
+  
+  --color-inverse-surface: #2f3132;
+  --color-inverse-on-surface: #f0f0f2;
+  --color-inverse-primary: #c6c6c7;
+  
+  --color-on-background: #1a1c1d;
+  --color-on-surface: #1a1c1d;
+  --color-on-surface-variant: #444748;
+  --color-surface-tint: #5d5f5f;
+  
+  --color-outline: #747878;
+  --color-outline-variant: #c4c7c8;
+  
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --radius-default: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  --spacing-container-max: 1200px;
+  --spacing-margin-mobile: 20px;
+  --spacing-margin-desktop: 64px;
+  --spacing-gutter: 24px;
+  --spacing-unit: 8px;
+  --spacing-section-padding: 120px;
+
+  --font-size-display-lg: 64px;
+  --font-size-display-lg-mobile: 40px;
+  --font-size-headline-lg: 48px;
+  --font-size-headline-lg-mobile: 32px;
+  --font-size-headline-md: 32px;
+  --font-size-body-lg: 20px;
+  --font-size-body-md: 17px;
+  --font-size-label-md: 14px;
+}
+
+/* ============================================================
+   Global base styles
+   ============================================================ */
+:root {
+  --color-primary: #5d5f5f;
+  --color-background: #f9f9fb;
+  --color-surface: #f9f9fb;
+  --color-inverse-surface: #2f3132;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: #1a1c1d;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #e2e2e2;
+  color: #1a1c1d;
+}
+
+/* ============================================================
+   Utility classes
+   ============================================================ */
+
+/* Glass morphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(93, 95, 95, 0.12);
+  box-shadow: 0 10px 30px -8px rgba(93, 95, 95, 0.08);
+}
+
+/* Soft shadow (service cards) */
+.soft-shadow {
+  box-shadow: 0 16px 36px -12px rgba(93, 95, 95, 0.16),
+              0 8px 18px -10px rgba(93, 95, 95, 0.1);
+  border: 1px solid rgba(93, 95, 95, 0.08);
+}
+
+/* Apple-style shadow (doctor profile, carousel) */
+.apple-shadow {
+  box-shadow: 0 30px 60px -12px rgba(93, 95, 95, 0.18),
+              0 18px 36px -18px rgba(93, 95, 95, 0.12);
+  border: 1px solid rgba(93, 95, 95, 0.06);
+}
+
+/* Premium shadow (small cards) */
+.premium-shadow {
+  box-shadow: 0 10px 30px -8px rgba(93, 95, 95, 0.12),
+              0 4px 12px -8px rgba(93, 95, 95, 0.08);
+  border: 1px solid rgba(93, 95, 95, 0.08);
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1),
+              box-shadow 0.4s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(93, 95, 95, 0.22);
+}
+
+/* Premium transition (cubic-bezier) */
+.transition-premium {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll snap for review slider */
+.snap-mandatory {
+  scroll-snap-type: x mandatory;
+}
+
+.snap-center {
+  scroll-snap-align: center;
+}
+
+/* Bounce animation for scroll indicator */
+@keyframes scroll-bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.7;
+  }
+}
+
+.animate-scroll-bounce {
+  animation: scroll-bounce 1.8s ease-in-out infinite;
+}
+
+/* Reveal animation helper (used by Framer Motion targets) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+}
